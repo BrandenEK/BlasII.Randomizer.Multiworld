@@ -1,7 +1,7 @@
 ﻿using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
+using BlasII.Randomizer.Features.Shops;
 using BlasII.Randomizer.Models;
-using BlasII.Randomizer.Shops;
 using UnityEngine;
 
 namespace BlasII.Randomizer.Multiworld.Models;

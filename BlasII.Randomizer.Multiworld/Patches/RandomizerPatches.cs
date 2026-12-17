@@ -1,8 +1,8 @@
 ﻿using BlasII.ModdingAPI;
+using BlasII.Randomizer.Features.Shops;
 using BlasII.Randomizer.Handlers;
 using BlasII.Randomizer.Models;
 using BlasII.Randomizer.Multiworld.Models;
-using BlasII.Randomizer.Shops;
 using HarmonyLib;
 using System.Linq;
 using UnityEngine;
