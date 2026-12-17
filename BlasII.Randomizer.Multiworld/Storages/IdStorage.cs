@@ -36,7 +36,15 @@ public class IdStorage
     /// </summary>
     public string ServerToInternalId(long id)
     {
-        return _ids.First(x => x.ServerId == id).InternalId;
+        MWID obj = _ids.FirstOrDefault(x => x.ServerId == id);
+
+        if (obj == null)
+        {
+            ModLog.Error($"Failed to map {id} to an internal ID");
+            return string.Empty;
+        }
+
+        return obj.InternalId;
     }
 
     /// <summary>
@@ -44,7 +52,15 @@ public class IdStorage
     /// </summary>
     public long InternalToServerId(string id)
     {
-        return _ids.First(x => x.InternalId == id).ServerId;
+        MWID obj = _ids.FirstOrDefault(x => x.InternalId == id);
+
+        if (obj == null)
+        {
+            ModLog.Error($"Failed to map {id} to a server ID");
+            return 0;
+        }
+
+        return obj.ServerId;
     }
 
     class MWID(string i, long s)
