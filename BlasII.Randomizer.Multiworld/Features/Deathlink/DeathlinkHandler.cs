@@ -52,21 +52,6 @@ internal class DeathlinkHandler
         _service.EnableDeathLink();
     }
 
-    public void OnPlayerKilled()
-    {
-        if (CurrentStatus == DeathlinkStatus.Alive)
-        {
-            SendDeathLink();
-            return;
-        }
-
-        if (CurrentStatus == DeathlinkStatus.Killing)
-        {
-            CurrentStatus = DeathlinkStatus.Alive;
-            return;
-        }
-    }
-
     public void SendDeathLink()
     {
         if (!ENABLE_DL)
@@ -97,6 +82,11 @@ internal class DeathlinkHandler
         }
 
         health.Kill();
+    }
+
+    public void ResetStatus()
+    {
+        CurrentStatus = DeathlinkStatus.Alive;
     }
 
     private const bool ENABLE_DL = true;
