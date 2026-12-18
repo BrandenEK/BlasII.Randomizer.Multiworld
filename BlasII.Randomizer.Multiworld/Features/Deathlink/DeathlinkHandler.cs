@@ -89,5 +89,5 @@ internal class DeathlinkHandler
         CurrentStatus = DeathlinkStatus.Alive;
     }
 
-    private const bool ENABLE_DL = true;
+    private const bool ENABLE_DL = false;
 }
