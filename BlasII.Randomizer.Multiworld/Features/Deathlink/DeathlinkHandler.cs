@@ -17,7 +17,6 @@ internal class DeathlinkHandler
     {
         _connection = connection;
         _connection.OnConnect += OnConnect;
-        _connection.OnDisconnect += OnDisconnect;
     }
 
     private void OnConnect(LoginResult login)
@@ -34,11 +33,6 @@ internal class DeathlinkHandler
         _service = _connection.Session.CreateDeathLinkService();
         _service.OnDeathLinkReceived += OnReceiveDeath;
         _service.EnableDeathLink();
-    }
-
-    private void OnDisconnect()
-    {
-        _service = null;
     }
 
     public void SendDeathLink()
