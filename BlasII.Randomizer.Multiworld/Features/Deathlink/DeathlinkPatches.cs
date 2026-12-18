@@ -9,11 +9,6 @@ class DeathSequenceManager_OnPlayerDead_Patch
 {
     public static void Postfix()
     {
-        //if (Main.Multiworld.DeathlinkHandler.CurrentStatus == DeathlinkStatus.Alive)
-        //{
-
-        //}
-
         ModLog.Info("Player has been killed");
         Main.Multiworld.DeathlinkHandler.OnPlayerKilled();
     }

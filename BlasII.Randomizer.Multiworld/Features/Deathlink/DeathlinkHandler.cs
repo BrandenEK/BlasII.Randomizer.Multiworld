@@ -1,6 +1,7 @@
 ﻿using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using BlasII.ModdingAPI;
+using BlasII.ModdingAPI.Helpers;
 using BlasII.Randomizer.Multiworld.Models;
 using Il2CppTGK.Game;
 using Il2CppTGK.Game.Components.Health;
@@ -23,7 +24,10 @@ internal class DeathlinkHandler
 
     public void OnUpdate()
     {
-        // Make sure you are loaded and in a state where you can die
+        var window = CoreCache.UIManager.ObtainForemostWindow();
+
+        if (!SceneHelper.GameSceneLoaded || Main.Multiworld.InputHandler.InputBlocked || window?.name != "InGameWindow_prefab(Clone)")
+            return;
 
         if (CurrentStatus == DeathlinkStatus.Queued)
         {
