@@ -4,6 +4,7 @@ lang: en
 option/server: Server IP:
 option/name: Player name:
 option/password: Password:
+option/deathlink: Enable deathlink
 result/connect: Attempting to connect...
 result/skip: Skipping connection...
 result/fail: Failed to connect:

@@ -4,7 +4,7 @@ namespace BlasII.Randomizer.Multiworld.Models;
 /// <summary>
 /// Data for connecting to the AP server
 /// </summary>
-public class ConnectionInfo(string server, string name, string password)
+public class ConnectionInfo(string server, string name, string password, bool enableDeathlink)
 {
     /// <summary>
     /// The server IP address
@@ -24,15 +24,15 @@ public class ConnectionInfo(string server, string name, string password)
     /// <summary>
     /// Whether deathlink is enabled for this player
     /// </summary>
-    public bool EnableDeathlink { get; } = false;
+    public bool EnableDeathlink { get; } = enableDeathlink;
 
     /// <summary>
     /// Formats the connection info
     /// </summary>
     public override string ToString()
     {
-        return $"Connection details to {Server} as {Name}" + (!string.IsNullOrEmpty(Password)
-            ? $" [{Password}]"
-            : string.Empty);
+        string password = string.IsNullOrEmpty(Password) ? string.Empty : $" [{Password}]";
+
+        return $"Connection details to {Server} as {Name}{password} deathlink={EnableDeathlink}";
     }
 }
