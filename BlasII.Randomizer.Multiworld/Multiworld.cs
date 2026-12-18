@@ -3,6 +3,7 @@ using BlasII.Framework.Menus;
 using BlasII.ModdingAPI;
 using BlasII.ModdingAPI.Persistence;
 using BlasII.Randomizer.Multiworld.Displays;
+using BlasII.Randomizer.Multiworld.Features.Deathlink;
 using BlasII.Randomizer.Multiworld.Models;
 using BlasII.Randomizer.Multiworld.Receivers;
 using BlasII.Randomizer.Multiworld.Senders;
@@ -25,6 +26,9 @@ public class Multiworld : BlasIIMod, ISlotPersistentMod<MultiworldSlotData>
     private readonly ItemReceiver _itemReceiver;
     private readonly SettingsReceiver _settingsReceiver;
 
+    // Features
+    internal DeathlinkHandler DeathlinkHandler { get; private set; }
+
     private readonly DisconnectDisplay _disconnectDisplay;
     private readonly StatusDisplay _statusDisplay;
 
@@ -45,6 +49,9 @@ public class Multiworld : BlasIIMod, ISlotPersistentMod<MultiworldSlotData>
 
         _disconnectDisplay = new DisconnectDisplay(_connection);
         _statusDisplay = new StatusDisplay(_connection);
+
+        // Initialize features
+        DeathlinkHandler = new DeathlinkHandler(_connection);
     }
 
     /// <summary>

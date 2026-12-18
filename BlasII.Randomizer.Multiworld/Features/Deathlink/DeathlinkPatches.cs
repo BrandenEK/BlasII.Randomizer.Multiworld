@@ -9,6 +9,7 @@ class DeathSequenceManager_OnPlayerDead_Patch
 {
     public static void Postfix()
     {
-        ModLog.Error("Player dead");
+        ModLog.Info("Player has been killed");
+        Main.Multiworld.DeathlinkHandler.SendDeathLink();
     }
 }
