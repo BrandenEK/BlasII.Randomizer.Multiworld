@@ -97,6 +97,8 @@ public class Multiworld : BlasIIMod, ISlotPersistentMod<MultiworldSlotData>
 
         _itemReceiver.OnUpdate();
         _statusDisplay.OnUpdate();
+
+        DeathlinkHandler.OnUpdate();
     }
 
     /// <summary>

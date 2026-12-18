@@ -13,10 +13,23 @@ internal class DeathlinkHandler
 
     private DeathLinkService _service = null;
 
+    public DeathlinkStatus CurrentStatus { get; private set; } = DeathlinkStatus.Alive;
+
     public DeathlinkHandler(ServerConnection connection)
     {
         _connection = connection;
         _connection.OnConnect += OnConnect;
+    }
+
+    public void OnUpdate()
+    {
+        // Make sure you are loaded and in a state where you can die
+
+        if (CurrentStatus == DeathlinkStatus.Queued)
+        {
+            CurrentStatus = DeathlinkStatus.Killing;
+            KillPlayer();
+        }
     }
 
     private void OnConnect(LoginResult login)
@@ -35,12 +48,27 @@ internal class DeathlinkHandler
         _service.EnableDeathLink();
     }
 
+    public void OnPlayerKilled()
+    {
+        if (CurrentStatus == DeathlinkStatus.Alive)
+        {
+            SendDeathLink();
+            return;
+        }
+
+        if (CurrentStatus == DeathlinkStatus.Killing)
+        {
+            CurrentStatus = DeathlinkStatus.Alive;
+            return;
+        }
+    }
+
     public void SendDeathLink()
     {
         if (!ENABLE_DL)
             return;
 
-        if (_connection.Connected && _service != null)
+        if (!_connection.Connected || _service == null)
             return;
 
         ModLog.Info("Sending deathlink packet");
@@ -50,7 +78,12 @@ internal class DeathlinkHandler
     private void OnReceiveDeath(DeathLink deathlink)
     {
         ModLog.Info($"Receiving deathlink from {deathlink.Source}");
+        CurrentStatus = DeathlinkStatus.Queued;
+    }
 
+    private void KillPlayer()
+    {
+        ModLog.Info("Killing player");
         var health = CoreCache.PlayerSpawn.PlayerInstance?.GetComponent<HealthComponent>();
 
         if (health == null)
