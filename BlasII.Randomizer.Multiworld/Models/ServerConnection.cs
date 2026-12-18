@@ -15,7 +15,7 @@ public class ServerConnection
     public ArchipelagoSession Session { get; private set; } = ArchipelagoSessionFactory.CreateSession("localhost");
 
     /// <summary> The details of the current connection </summary>
-    public ConnectionInfo ConnectionInfo { get; set; } = new ConnectionInfo(string.Empty, string.Empty, string.Empty);
+    public ConnectionInfo ConnectionInfo { get; set; } = new ConnectionInfo(string.Empty, string.Empty, string.Empty, false);
 
     /// <summary> Whether the server is connected </summary>
     public bool Connected => Session.Socket.Connected;

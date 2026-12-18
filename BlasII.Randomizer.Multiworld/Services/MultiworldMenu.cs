@@ -43,6 +43,13 @@ public class MultiworldMenu : ModMenu
     /// </summary>
     protected override void CreateUI(Transform ui)
     {
+        var toggle = new ToggleCreator(this)
+        {
+            BoxSize = 55,
+            TextColor = SILVER,
+            TextSize = TEXT_SIZE,
+        };
+
         var text = new TextCreator(this)
         {
             LineSize = 400,
@@ -54,6 +61,7 @@ public class MultiworldMenu : ModMenu
         _setServer = text.CreateOption("server", ui, new Vector2(0, 150), "option/server", false, true, 64);
         _setName = text.CreateOption("name", ui, new Vector2(0, 0), "option/name", false, true, 64);
         _setPassword = text.CreateOption("password", ui, new Vector2(0, -150), "option/password", false, true, 64);
+        _setDeathlink = toggle.CreateOption("deathlink", ui, new Vector2(550, -150), "option/deathlink");
 
         _resultText = UIModder.Create(new RectCreationOptions()
         {
@@ -77,6 +85,7 @@ public class MultiworldMenu : ModMenu
         _setServer.CurrentValue = info?.Server ?? string.Empty;
         _setName.CurrentValue = info?.Name ?? string.Empty;
         _setPassword.CurrentValue = info?.Password ?? string.Empty;
+        _setDeathlink.Toggled = info?.EnableDeathlink ?? false;
         _resultText.SetText(string.Empty);
     }
 
@@ -122,8 +131,9 @@ public class MultiworldMenu : ModMenu
         string server = _setServer.CurrentValue.Replace("ap:", "archipelago.gg:");
         string name = _setName.CurrentValue;
         string password = _setPassword.CurrentValue;
+        bool deathlink = _setDeathlink.Toggled;
 
-        return new ConnectionInfo(server, name, password);
+        return new ConnectionInfo(server, name, password, deathlink);
     }
 
     private IEnumerator Connect()
@@ -196,6 +206,7 @@ public class MultiworldMenu : ModMenu
     private TextOption _setServer;
     private TextOption _setName;
     private TextOption _setPassword;
+    private ToggleOption _setDeathlink;
     private UIPixelTextWithShadow _resultText;
 
     private const int TEXT_SIZE = 56;
