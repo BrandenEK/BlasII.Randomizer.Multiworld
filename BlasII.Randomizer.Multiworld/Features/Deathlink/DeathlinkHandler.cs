@@ -44,7 +44,7 @@ internal class DeathlinkHandler
         if (login is not LoginSuccessful success)
             return;
 
-        if (!ENABLE_DL)
+        if (!_connection.ConnectionInfo.EnableDeathlink)
             return;
 
         _service = _connection.Session.CreateDeathLinkService();
@@ -54,7 +54,7 @@ internal class DeathlinkHandler
 
     public void SendDeathLink()
     {
-        if (!ENABLE_DL)
+        if (!_connection.ConnectionInfo.EnableDeathlink)
             return;
 
         if (!_connection.Connected || _service == null)
@@ -88,6 +88,4 @@ internal class DeathlinkHandler
     {
         CurrentStatus = DeathlinkStatus.Alive;
     }
-
-    private const bool ENABLE_DL = false;
 }

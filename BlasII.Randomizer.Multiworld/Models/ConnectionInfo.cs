@@ -22,6 +22,11 @@ public class ConnectionInfo(string server, string name, string password)
     public string Password { get; } = password;
 
     /// <summary>
+    /// Whether deathlink is enabled for this player
+    /// </summary>
+    public bool EnableDeathlink { get; } = false;
+
+    /// <summary>
     /// Formats the connection info
     /// </summary>
     public override string ToString()
